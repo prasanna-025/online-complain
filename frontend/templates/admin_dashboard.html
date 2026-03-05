@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="animate-fade">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+        <div>
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Admin Console</h1>
+            <p style="color: var(--text-muted);">Manage all system complaints and user inquiries.</p>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+            <div class="card" style="padding: 1rem 2rem; text-align: center;">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Total</div>
+                <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent);">{{ complaints|length }}</div>
+            </div>
+            <div class="card" style="padding: 1rem 2rem; text-align: center;">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Pending</div>
+                <div style="font-size: 1.5rem; font-weight: 700; color: var(--warning);">{{
+                    complaints|selectattr('status', 'equalto', 'Pending')|list|length }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="padding: 0; overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead style="background: rgba(15, 23, 42, 0.5);">
+                <tr>
+                    <th style="padding: 1.25rem;">Title</th>
+                    <th style="padding: 1.25rem;">User</th>
+                    <th style="padding: 1.25rem;">Category</th>
+                    <th style="padding: 1.25rem;">Date</th>
+                    <th style="padding: 1.25rem;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for complaint in complaints %}
+                <tr style="border-bottom: 1px solid var(--glass-border);">
+                    <td style="padding: 1.25rem;">{{ complaint.title }}</td>
+                    <td style="padding: 1.25rem; color: var(--text-muted);">{{ complaint.author.username }}</td>
+                    <td style="padding: 1.25rem;"><span style="color: var(--accent);">{{ complaint.category }}</span>
+                    </td>
+                    <td style="padding: 1.25rem; font-size: 0.85rem;">{{ complaint.created_at.strftime('%Y-%m-%d') }}
+                    </td>
+                    <td style="padding: 1.25rem;">
+                        <form action="{{ url_for('update_status', complaint_id=complaint.id) }}" method="POST"
+                            style="display: flex; gap: 0.5rem; flex-direction: row; align-items: center;">
+                            <select name="status"
+                                style="padding: 0.25rem; font-size: 0.8rem; background: rgba(15, 23, 42, 0.8);">
+                                <option value="Pending" {% if complaint.status=='Pending' %}selected{% endif %}>Pending
+                                </option>
+                                <option value="In Progress" {% if complaint.status=='In Progress' %}selected{% endif %}>
+                                    In Progress</option>
+                                <option value="Resolved" {% if complaint.status=='Resolved' %}selected{% endif %}>
+                                    Resolved</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary"
+                                style="padding: 0.25rem 0.5rem; font-size: 0.7rem;">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv
+env/
+venv/
+ENV/
+instance/
+.pytest_cache/
+complaints.db
+*.log
+db_output.txt
+seed_db.py
+reset_admin.py
+dump_db.py
+check_db.py

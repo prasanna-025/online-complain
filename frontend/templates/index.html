@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero animate-fade">
+    <h1>Resolve issues with <br>unprecedented speed.</h1>
+    <p>A smart, AI-powered complaint management system for modern organizations. Transparent, efficient, and
+        user-centric.</p>
+    <div class="hero-btns">
+        <a href="{{ url_for('register') }}" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Sign
+            Up Free</a>
+    </div>
+</section>
+
+<div class="dashboard-grid animate-fade" style="animation-delay: 0.2s">
+    <div class="card">
+        <h3>Submit Securely</h3>
+        <p style="color: var(--text-muted); margin-top: 1rem;">All complaints are encrypted and handled with utmost
+            privacy.</p>
+    </div>
+    <div class="card">
+        <h3>Real-time Tracking</h3>
+        <p style="color: var(--text-muted); margin-top: 1rem;">Track the status of your complaints in real-time with
+            automatic updates.</p>
+    </div>
+    <div class="card">
+        <h3>Admin Analytics</h3>
+        <p style="color: var(--text-muted); margin-top: 1rem;">Powerful tools for administrators to resolve bottlenecks
+            quickly.</p>
+    </div>
+</div>
+{% endblock %}

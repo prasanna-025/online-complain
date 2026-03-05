@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card animate-fade" style="max-width: 800px; margin: 0 auto;">
+    <h2 style="margin-bottom: 2rem;">Submit a New Complaint</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label>Title</label>
+            <input type="text" name="title" required placeholder="Brief summary of the issue">
+        </div>
+        <div class="form-group">
+            <label>Category</label>
+            <select name="category" required>
+                <option value="Technical">Technical Issue</option>
+                <option value="Billing">Billing & Payments</option>
+                <option value="Service">Service Complaint</option>
+                <option value="Privacy">Privacy/Security</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" rows="6" required
+                placeholder="Provide as much detail as possible..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary"
+            style="align-self: flex-start; margin-top: 1rem; width: 200px; justify-content: center;">Submit
+            Report</button>
+    </form>
+</div>
+{% endblock %}
